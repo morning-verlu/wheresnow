@@ -66,3 +66,15 @@ data class ReferInfo(
     // 数据许可/版权声明（可能为空）
     val license: List<String>? = emptyList()
 )
+
+/**
+ * 绑定 地区ID + 对应的天气数据
+ * @param locationId 地区唯一标识（如bwi/sha）
+ * @param weather 天气详情数据
+ */
+@Serializable
+data class LocationWeather(
+    val locationId: String,
+    val locationName: String,
+    val weather: WeatherNowResponse
+)

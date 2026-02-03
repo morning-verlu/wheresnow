@@ -3,19 +3,17 @@ package org.kukro.wheresnow.api
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
+import io.ktor.client.plugins.logging.LogLevel
+import io.ktor.client.plugins.logging.Logger
+import io.ktor.client.plugins.logging.Logging
 import io.ktor.client.request.get
-import io.ktor.client.request.parameter
 import io.ktor.serialization.kotlinx.json.json
-import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
-import org.kukro.wheresnow.models.WeatherNowResponse
+import org.kukro.wheresnow.WeatherType
+import org.kukro.wheresnow.models.LocationWeather
 
 class HeFeng {
-    private val API_HOST = "k55n8he33b.re.qweatherapi.com"
-    val BASE_URL = "https://$API_HOST/"
-    val API_KEY = "808f6dbbf57f46139ef22fa5c54dfe0b"
-
-    val targetLocationIds = listOf<String>("101010200", "101010300")
+    val BASE_URL = "http://192.168.1.241:8080"
 
     private val client = HttpClient() {
         install(ContentNegotiation) {
@@ -24,18 +22,27 @@ class HeFeng {
                 ignoreUnknownKeys = true
             })
         }
+
+        install(Logging) {
+            logger = object : Logger {
+                override fun log(message: String) {
+                    println(message)
+                }
+            }
+            level = LogLevel.ALL
+        }
+
     }
 
-    suspend fun getWeatherNow(locationId: String): Result<WeatherNowResponse> {
+    suspend fun getPlaceByWeatherType(weatherType: WeatherType): Result<List<LocationWeather>> {
         return try {
-            val res = client.get("${BASE_URL}v7/weather/now") {
-                parameter("location", locationId)
-                parameter("key", API_KEY)
-            }.body<WeatherNowResponse>()
+            val res =
+                client
+                    .get("${BASE_URL}/place/${weatherType.desc}")
+                    .body<List<LocationWeather>>()
 
             Result.success(res)
         } catch (e: Exception) {
-            println("❌ 错误: ${e.message}")
             e.printStackTrace()
             Result.failure(e)
         }

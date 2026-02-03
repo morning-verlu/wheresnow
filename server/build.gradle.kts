@@ -15,8 +15,8 @@ application {
 }
 
 dependencies {
-    implementation("io.ktor:ktor-server-content-negotiation-jvm:2.3.7")
-    implementation(libs.ktor.serialization.kotlinxJson)
+    implementation(libs.ktor.server.content.negotiation.jvm)
+    implementation(libs.ktor.serialization.kotlinx.json)
     implementation(projects.shared)
     implementation(libs.logback)
     implementation(libs.ktor.serverCore)

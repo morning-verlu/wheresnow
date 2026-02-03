@@ -1,6 +1,5 @@
 package org.kukro.wheresnow
 
-import io.ktor.http.ContentType.Application.Json
 import io.ktor.http.HttpStatusCode
 import io.ktor.serialization.kotlinx.json.json
 import io.ktor.server.application.Application
@@ -14,6 +13,7 @@ import io.ktor.server.routing.get
 import io.ktor.server.routing.routing
 import kotlinx.serialization.json.Json
 import org.kukro.wheresnow.WeatherRepository.getPlacesByWeatherType
+import org.kukro.wheresnow.models.LocationWeather
 
 fun main() {
     embeddedServer(Netty, port = SERVER_PORT, host = "0.0.0.0", module = Application::module)
@@ -61,10 +61,9 @@ fun Application.module() {
                 return@get
             }
 
-            call.respond(
+            call.respond<List<LocationWeather>>(
                 HttpStatusCode.OK, res
             )
         }
-
     }
 }
