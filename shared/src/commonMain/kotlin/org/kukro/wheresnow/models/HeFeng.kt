@@ -69,12 +69,64 @@ data class ReferInfo(
 
 /**
  * 绑定 地区ID + 对应的天气数据
- * @param locationId 地区唯一标识（如bwi/sha）
+ * @param location 包含 locationId & locationName
  * @param weather 天气详情数据
  */
 @Serializable
 data class LocationWeather(
-    val locationId: String,
-    val locationName: String,
+    val location: Location,
     val weather: WeatherNowResponse
+)
+
+@Serializable
+data class Location(
+    val id: String,
+    val name: String
+)
+
+/**
+ * 和风天气热门城市接口响应实体
+ * 对应接口：/geo/v2/city/top
+ */
+@Serializable
+data class TopCityResponse(
+    // 状态码，200表示成功
+    val code: String,
+    // 热门城市列表
+    val topCityList: List<TopCityItem>,
+    // 数据来源与许可信息
+    val refer: ReferInfo
+)
+
+/**
+ * 热门城市单项数据
+ */
+@Serializable
+data class TopCityItem(
+    // 城市名称（如：北京）
+    val name: String,
+    // 城市ID（和风天气唯一标识，如：101010100）
+    val id: String,
+    // 纬度
+    val lat: String,
+    // 经度
+    val lon: String,
+    // 上级行政区划名称（如：北京）
+    val adm2: String,
+    // 所属一级行政区域（如：北京市）
+    val adm1: String,
+    // 所属国家（如：中国）
+    val country: String,
+    // 时区（如：Asia/Shanghai）
+    val tz: String,
+    // UTC时间偏移（如：+08:00）
+    val utcOffset: String,
+    // 是否处于夏令时（0/1）
+    val isDst: String,
+    // 地区属性（如：city）
+    val type: String,
+    // 地区评分
+    val rank: String,
+    // 天气预报网页链接
+    val fxLink: String
 )

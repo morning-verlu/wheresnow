@@ -42,6 +42,7 @@ import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import org.kukro.wheresnow.WeatherType
 import org.kukro.wheresnow.api.HeFeng
+import org.kukro.wheresnow.models.Location
 import org.kukro.wheresnow.models.LocationWeather
 import org.kukro.wheresnow.models.NowWeather
 import org.kukro.wheresnow.models.ReferInfo
@@ -143,7 +144,7 @@ class MatchedCitiesScreen(val weatherType: WeatherType) : Screen {
                     else -> {
                         items(
                             items = locationWeathers,
-                            key = { it.locationId }
+                            key = { it.location.id }
                         ) { locationWeather ->
                             MatchedCityItem(
                                 locationWeather = locationWeather,
@@ -185,7 +186,7 @@ fun MatchedCityItem(
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     Text(
-                        text = locationWeather.locationName,
+                        text = locationWeather.location.name,
                         style = MaterialTheme.typography.titleLarge
                     )
                     Text(
@@ -275,8 +276,10 @@ private fun formatUpdateTime(isoTime: String): String {
 @Preview
 fun MatchedCityItemPreview() {
     val locationWeather = LocationWeather(
-        locationId = "101010100",
-        locationName = "镇安",
+        location = Location(
+            id = "101010100",
+            name = "镇安",
+        ),
         weather = WeatherNowResponse(
             code = "200",
             updateTime = "2026-02-03T09:00+08:00",

@@ -13,9 +13,10 @@ import org.kukro.wheresnow.WeatherType
 import org.kukro.wheresnow.models.LocationWeather
 
 class HeFeng {
-    val BASE_URL = "http://192.168.1.241:8080"
+//    val BASE_URL = "http://192.168.1.241:8080"
+    val BASE_URL = "https://api.jkot.net"
 
-    private val client = HttpClient() {
+    private val client = HttpClient {
         install(ContentNegotiation) {
             json(Json {
                 prettyPrint = true
