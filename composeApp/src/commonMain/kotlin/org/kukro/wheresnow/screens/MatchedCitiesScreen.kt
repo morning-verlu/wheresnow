@@ -60,7 +60,7 @@ class MatchedCitiesScreen(val weatherType: WeatherType) : Screen {
 
         LaunchedEffect(Unit) {
             isLoading = true
-            HeFeng().getPlaceByWeatherType(weatherType)
+            HeFeng.getPlaceByWeatherType(weatherType)
                 .onSuccess {
                     locationWeathers = it
                     isLoading = false

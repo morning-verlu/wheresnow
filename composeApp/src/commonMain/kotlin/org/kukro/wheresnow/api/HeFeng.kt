@@ -12,8 +12,8 @@ import kotlinx.serialization.json.Json
 import org.kukro.wheresnow.WeatherType
 import org.kukro.wheresnow.models.LocationWeather
 
-class HeFeng {
-//    val BASE_URL = "http://192.168.1.241:8080"
+object HeFeng {
+//        val BASE_URL = "http://192.168.1.241:10000"
     val BASE_URL = "https://api.jkot.net"
 
     private val client = HttpClient {
@@ -41,6 +41,19 @@ class HeFeng {
                 client
                     .get("${BASE_URL}/place/${weatherType.desc}")
                     .body<List<LocationWeather>>()
+
+            Result.success(res)
+        } catch (e: Exception) {
+            e.printStackTrace()
+            Result.failure(e)
+        }
+    }
+
+    suspend fun getSupportedCities(): Result<List<LocationWeather>> {
+        return try {
+            val res = client
+                .get("$BASE_URL/cities")
+                .body<List<LocationWeather>>()
 
             Result.success(res)
         } catch (e: Exception) {
