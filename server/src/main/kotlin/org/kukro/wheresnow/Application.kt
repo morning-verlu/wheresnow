@@ -16,6 +16,7 @@ import org.kukro.wheresnow.WeatherRepository.getPlacesByWeatherType
 import org.kukro.wheresnow.models.LocationWeather
 
 fun main() {
+    WeatherRepository
     embeddedServer(Netty, port = SERVER_PORT, host = "0.0.0.0", module = Application::module)
         .start(wait = true)
 }
@@ -63,6 +64,13 @@ fun Application.module() {
 
             call.respond<List<LocationWeather>>(
                 HttpStatusCode.OK, res
+            )
+        }
+
+        get("/cities") {
+            call.respond(
+                HttpStatusCode.OK,
+                WeatherRepository.getSupportedCities()
             )
         }
     }

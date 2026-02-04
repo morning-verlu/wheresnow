@@ -51,4 +51,7 @@ object WeatherRepository {
                 }
         }
     }
+
+
+    fun getSupportedCities() = weatherData
 }

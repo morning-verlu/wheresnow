@@ -11,7 +11,6 @@ import io.ktor.client.request.get
 import io.ktor.client.request.parameter
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
-import org.kukro.wheresnow.heFeng.HeFengReq.dotenv
 import org.kukro.wheresnow.models.TopCityResponse
 import org.kukro.wheresnow.models.WeatherNowResponse
 
@@ -20,7 +19,7 @@ object HeFengReq {
     private val dotenv = dotenv {
         ignoreIfMissing = true
     }
-    private val HOST = "https://k55n8he33b.re.qweatherapi.com"
+    private const val HOST = "https://k55n8he33b.re.qweatherapi.com"
     private val API_KEY = dotenv["HEFENG_API_KEY"] ?: System.getenv("HEFENG_API_KEY") ?: ""
 
     private val client = HttpClient {
@@ -68,4 +67,5 @@ object HeFengReq {
             Result.failure(e)
         }
     }
+
 }
