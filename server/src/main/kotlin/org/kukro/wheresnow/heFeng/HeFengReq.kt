@@ -1,5 +1,6 @@
 package org.kukro.wheresnow.heFeng
 
+import io.github.cdimascio.dotenv.dotenv
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
@@ -10,6 +11,7 @@ import io.ktor.client.request.get
 import io.ktor.client.request.parameter
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
+import org.kukro.wheresnow.heFeng.HeFengReq.dotenv
 import org.kukro.wheresnow.models.TopCityResponse
 import org.kukro.wheresnow.models.WeatherNowResponse
 
